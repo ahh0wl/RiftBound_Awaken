@@ -1,0 +1,105 @@
+net start/stop postgresql18
+psql -U postgress -d rb_awaken
+
+/*domains*/
+
+create table domains(
+    id char(1),
+    "name" TEXT
+);
+
+insert into domains(id, "name")
+values
+('r', 'fury'),
+('g', 'calm'),
+('b', 'mind'),
+('o', 'body'),
+('p', 'chaos'),
+('y', 'order');
+
+/*all the sets*/
+
+create table sets(
+    id serial primary key,
+    "name" TEXT,
+    acronym char(3)
+);
+
+insert into sets("name")
+values
+('Origins - Proving Grounds'),
+('Origins - Main Set');
+
+/*rarities*/
+
+create table rarities(
+    id serial primary key,
+    "name" TEXT
+);
+
+insert into rarities("name")
+values
+('Common'),
+('Uncommon'),
+('Rare'),
+('Epic'),
+('Alternate');
+
+/*cards*/
+
+create table cards(
+    id serial primary key,
+    "set" int references "sets"(id),
+    domain JSONB,
+    "name" text,
+    energy smallint,
+    power JSONB,
+    might smallint,
+    "type" TEXT CHECK ("type" IN ('legend','cunit','unit','spell','sspell','gear'))
+    tag JSONB,
+    "text" TEXT,
+    flavour TEXT,
+    rarity smallint references rarities(id)
+);
+
+insert into cards("set", domain, "name", energy, power, might, "type", tag, "text", flavour, rarity)
+values
+(2, '["f"]', 'Blazing Scorcher', 5, NULL, 5, 'unit', '["noxus", "dragon"]', 'xlr8', NULL, 1);
+
+
+/*artworks*/
+
+create table artworks(
+    id serial primary key,
+    card_id int references cards(id),
+    image_url TEXT,
+    rarity smallint references rarities(id),
+    artist TEXT
+);
+
+insert into artworks(card_id, image_url, rarity, artist)
+values
+(1, 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/15ed971e4029a92b362a81ccadf309fb81e40b81-744x1039.png?auto=format&fit=fill&q=80&w=744', 1, 'Envar Studio');
+
+/*utenti*/
+
+create table users(
+    id serial primary key,
+    "name" TEXT,
+);
+
+/*
+domain
+values ('Viktor', '["b", "y"]')
+
+power
+values ('Red card', '["r":3]'),
+values ('Kaisa card', '["r|p":3, "w": 1]')
+
+tag 
+values ('Blazing Scorcher', ["noxus", "dragon"])
+*/
+
+
+
+

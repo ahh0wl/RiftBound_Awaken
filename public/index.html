@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test index</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Test index</h1>
+    <div id="user-info" class="user-info">
+      <!-- L'info utente verrà popolata dinamicamente con JavaScript -->
+    </div>
+    <div class="button-group">
+      <button onclick="play()">Play</button>
+      <a href="/login">
+        <button id="login-btn">Login con Discord</button>
+      </a>
+      <button id="logout-btn">Logout</button>
+      <button onclick="goTo('register.html')">Register</button>
+      <button onclick="goTo('collection.html')">Collection</button>
+    </div>
+  </div>
+
+  <script type="module">
+
+    import {getUserData, logout} from './js/session_controller.js';
+    // Chiamare la funzione per ottenere e visualizzare i dati dell'utente quando la pagina si carica
+    //window.onload = getUserData;
+    document.addEventListener("DOMContentLoaded", getUserData);
+    document.getElementById("logout-btn").onclick = logout;
+
+
+    function play() {
+      // Qui potresti in futuro far partire una partita o reindirizzare alla lobby
+      alert("Inizia la partita!");
+    }
+
+    function goTo(page) {
+      window.location.href = page;
+    }
+  </script>
+</body>
+</html>
